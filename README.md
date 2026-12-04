@@ -82,3 +82,25 @@ Las pruebas de integración requieren PostgreSQL disponible. Crean y eliminan un
 ## Datos anteriores de Supabase
 
 La configuración local crea una base nueva. Los datos del proyecto de Supabase no se copian automáticamente. El esquema local conserva los nombres y campos usados por la aplicación, pero antes de importar datos existentes hay que revisar su esquema real y evitar que el trigger vuelva a contabilizar movimientos históricos sobre un stock ya calculado.
+
+## Gobernanza y solicitudes de cambio
+
+Cada issue de `lvbernal/tienda-la-esquina-2` representa una solicitud de cambio. La [plantilla de issue](.github/ISSUE_TEMPLATE/solicitud-cambio.md) establece tipo y prioridad, problema, cambio solicitado, alcance, criterios de aceptación, validación, impacto y referencias. La [plantilla de pull request](.github/pull_request_template.md) vincula el cambio con su issue y documenta la evidencia de validación.
+
+Los skills del proyecto están versionados en `.agents/skills/`:
+
+| Skill | Uso |
+| --- | --- |
+| [crear-solicitud-cambio](.agents/skills/crear-solicitud-cambio/SKILL.md) | Ayuda a concretar el cambio, busca duplicados y publica el issue con la estructura estándar. |
+| [trabajar-issue](.agents/skills/trabajar-issue/SKILL.md) | Lee un issue, crea una rama local desde `origin/main`, implementa, valida, hace commit y push, y abre un PR a `main`. |
+
+Ejemplos de invocación en Codex:
+
+```text
+Usa $crear-solicitud-cambio para definir y publicar un issue que permita editar el precio de un producto.
+Usa $trabajar-issue para implementar el issue #42 y abrir su pull request a main.
+```
+
+Para publicar se necesita acceso al repositorio mediante el conector GitHub o GitHub CLI (`gh auth login`). El segundo flujo requiere además acceso Git de lectura y escritura a `origin`. Usa ramas `issue/<numero>-<descripcion>` y enlaza el PR mediante `Closes #<numero>`; conserva el trabajo local existente y comprueba si hay una implementación previa antes de crear otra. Si solo necesitas redactar o preparar cambios, indica ese límite al invocar el skill.
+
+El flujo termina al abrir el PR; su revisión e integración en `main` quedan a cargo del equipo. Las plantillas estarán disponibles en GitHub cuando estos archivos se publiquen en el repositorio.

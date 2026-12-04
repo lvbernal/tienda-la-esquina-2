@@ -1,0 +1,4 @@
+interface:
+  display_name: "Crear solicitud de cambio"
+  short_description: "Define y publica solicitudes de cambio en GitHub"
+  default_prompt: "Usa $crear-solicitud-cambio para ayudarme a definir y publicar una solicitud de cambio en lvbernal/tienda-la-esquina-2."

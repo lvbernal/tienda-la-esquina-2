@@ -1,0 +1,4 @@
+interface:
+  display_name: "Trabajar un issue"
+  short_description: "Implementa un issue y abre su pull request a main"
+  default_prompt: "Usa $trabajar-issue para implementar el issue indicado, crear su rama local, hacer push y abrir un pull request a main."
