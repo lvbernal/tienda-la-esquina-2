@@ -13,7 +13,7 @@ import {
 import {InventarioView} from './components/InventarioView';
 import {type ErroresMovimiento, MovimientosView} from './components/MovimientosView';
 import {type ErroresNuevoProducto, NuevoProductoView} from './components/NuevoProductoView';
-import {supabase} from './supabase';
+import {api} from './api';
 import {PALETA, theme} from './theme';
 import {
   type Categoria,
@@ -30,7 +30,7 @@ export default function App() {
   const [categorias, setCategorias] = useState<Categoria[]>([]);
   const [totalMovimientos, setTotalMovimientos] = useState<number>(0);
   const [cargando, setCargando] = useState<boolean>(true);
-  const [errorSupabase, setErrorSupabase] = useState<string | null>(null);
+  const [errorInventario, setErrorInventario] = useState<string | null>(null);
 
   const [busqueda, setBusqueda] = useState<string>('');
   const [categoriaFiltro, setCategoriaFiltro] = useState<string>('todas');
@@ -59,40 +59,17 @@ export default function App() {
 
   const cargarInventario = useCallback(async () => {
     setCargando(true);
-    setErrorSupabase(null);
+    setErrorInventario(null);
 
     try {
-      const [resProductos, resCategorias, resMovimientos] = await Promise.all([
-        supabase
-          .from('vista_productos')
-          .select(
-            'id, nombre, categoria, categoria_id, precio, stock_actual, stock_minimo, stock_bajo',
-          )
-          .order('nombre', {ascending: true}),
-        supabase.from('categorias').select('id, nombre').order('nombre', {ascending: true}),
-        supabase.from('movimientos').select('id', {count: 'exact', head: true}),
-      ]);
-
-      if (resProductos.error) {
-        setErrorSupabase(resProductos.error.message);
-        return;
-      }
-      if (resCategorias.error) {
-        setErrorSupabase(resCategorias.error.message);
-        return;
-      }
-      if (resMovimientos.error) {
-        setErrorSupabase(resMovimientos.error.message);
-        return;
-      }
-
-      setProductos((resProductos.data as ProductoVista[]) ?? []);
-      setCategorias((resCategorias.data as Categoria[]) ?? []);
-      setTotalMovimientos(resMovimientos.count ?? 0);
+      const inventario = await api.inventario();
+      setProductos(inventario.productos);
+      setCategorias(inventario.categorias);
+      setTotalMovimientos(inventario.totalMovimientos);
     } catch (err) {
       const mensaje =
-        err instanceof Error ? err.message : 'Error desconocido al conectar con Supabase.';
-      setErrorSupabase(mensaje);
+        err instanceof Error ? err.message : 'No se pudo conectar con el servidor.';
+      setErrorInventario(mensaje);
     } finally {
       setCargando(false);
     }
@@ -103,18 +80,7 @@ export default function App() {
     setErrorCargarMovimientos(null);
 
     try {
-      const {data, error} = await supabase
-        .from('movimientos')
-        .select('id, producto_id, tipo, cantidad, nota, creado_en')
-        .order('creado_en', {ascending: false})
-        .order('id', {ascending: false});
-
-      if (error) {
-        setErrorCargarMovimientos(error.message);
-        return;
-      }
-
-      setMovimientos((data as Movimiento[]) ?? []);
+      setMovimientos(await api.movimientos());
     } catch (err) {
       const mensaje =
         err instanceof Error ? err.message : 'Error desconocido al cargar los movimientos.';
@@ -239,18 +205,12 @@ export default function App() {
     setGuardandoProducto(true);
 
     try {
-      const {error} = await supabase.from('productos').insert({
+      await api.crearProducto({
         nombre: nombreLimpio,
         categoria_id: Number(nuevaCategoriaId),
         precio: precioNumero,
-        stock_actual: 0,
         stock_minimo: stockMinNumero,
       });
-
-      if (error) {
-        setErrorGuardarProducto(error.message);
-        return;
-      }
 
       setVista('inventario');
       await cargarInventario();
@@ -302,17 +262,12 @@ export default function App() {
     setRegistrandoMovimiento(true);
 
     try {
-      const {error} = await supabase.from('movimientos').insert({
+      await api.registrarMovimiento({
         producto_id: Number(movProductoId),
         tipo: movTipo,
         cantidad: cantidadNumero,
         nota: movNota.trim() || null,
       });
-
-      if (error) {
-        setErrorRegistrarMovimiento(error.message);
-        return;
-      }
 
       setMovProductoId('');
       setMovTipo(null);
@@ -454,7 +409,7 @@ export default function App() {
               totalStockBajo={totalStockBajo}
               totalMovimientos={totalMovimientos}
               cargando={cargando}
-              errorSupabase={errorSupabase}
+              errorInventario={errorInventario}
               busqueda={busqueda}
               categoriaFiltro={categoriaFiltro}
               soloStockBajo={soloStockBajo}

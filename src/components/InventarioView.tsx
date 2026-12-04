@@ -42,7 +42,7 @@ interface InventarioViewProps {
   totalStockBajo: number;
   totalMovimientos: number;
   cargando: boolean;
-  errorSupabase: string | null;
+  errorInventario: string | null;
   busqueda: string;
   categoriaFiltro: string;
   soloStockBajo: boolean;
@@ -67,7 +67,7 @@ export function InventarioView({
   totalStockBajo,
   totalMovimientos,
   cargando,
-  errorSupabase,
+  errorInventario,
   busqueda,
   categoriaFiltro,
   soloStockBajo,
@@ -138,7 +138,7 @@ export function InventarioView({
         </Button>
       </Box>
 
-      {errorSupabase && (
+      {errorInventario && (
         <Alert
           severity="error"
           variant="outlined"
@@ -151,7 +151,7 @@ export function InventarioView({
           }}
         >
           <AlertTitle sx={{fontWeight: 700, color: PALETA.punchRedAccessible}}>
-            No se pudo cargar el inventario desde Supabase.
+            No se pudo cargar el inventario.
           </AlertTitle>
           <Typography
             sx={{
@@ -162,10 +162,10 @@ export function InventarioView({
               color: PALETA.punchRedAccessible,
             }}
           >
-            {errorSupabase}
+            {errorInventario}
           </Typography>
           <Typography sx={{mt: 1, fontSize: '0.875rem', color: PALETA.ink}}>
-            Revisa tu conexión a internet y vuelve a cargar los datos.
+            Vuelve a intentar cargar los datos.
           </Typography>
           <Box sx={{mt: 2}}>
             <Button

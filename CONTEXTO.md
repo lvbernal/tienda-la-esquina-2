@@ -29,7 +29,7 @@ hay suficiente stock: quedan N unidades».
 - RN-03. Un producto tiene stock bajo cuando `stock_actual <= stock_minimo`. La vista
 `vista_productos` lo calcula en la columna `stock_bajo`.
 
-## Datos (ya existen en Supabase; no crear tablas ni datos)
+## Datos (PostgreSQL local; esquema en `db/init.sql`)
 
 - `categorias`: id, nombre (único).
 - `productos`: id, nombre, categoria_id, precio (entero, pesos colombianos), stock_actual,
@@ -55,10 +55,11 @@ Navegación: menú superior con «Inventario» (V1) y «Movimientos» (V3).
 
 ## Arquitectura
 
-- App web solo de cliente: React, Vite y TypeScript. Sin servidor propio.
-- Datos con `@supabase/supabase-js`, usando la publishable key (pública; la seguridad la ponen las
-políticas RLS).
-- Configuración en `src/config.ts`, que lee `import.meta.env.VITE_SUPABASE_URL` y
-`import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY`.
+- Interfaz con React, Vite y TypeScript; acceso a datos mediante `src/api.ts`.
+- Servidor Express en `server/`, con consultas parametrizadas y un pool de conexiones `pg`.
+- PostgreSQL local con Docker Compose, volumen persistente e inicialización en `db/init.sql`.
+- Configuración del servidor mediante `.env`; las credenciales no se envían al navegador.
+- El trigger bloquea la fila del producto para serializar los movimientos concurrentes.
+- La base nueva incluye categorías iniciales; los datos históricos se importan por separado.
 - Precios con formato $12.500 (punto de miles, sin decimales).
 - Después de guardar cualquier cosa, la app vuelve a cargar los datos.

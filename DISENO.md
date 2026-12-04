@@ -12,7 +12,7 @@ Adaptada y resumida de la skill «frontend-design» de Anthropic
   - **Cerulean (`#457b9d`)**: acento secundario; realce superior de métricas informativas, borde inferior de la barra superior y etiquetas de entradas en el historial.
   - **Frosted Blue (`#a8dadc`)**: acento moderno y llamativo; botón destacado «Nuevo producto» (con texto **Oxford Navy `#1d3557`** de alto contraste), indicador activo de pestañas en la barra superior y realces interactivos.
   - **Honeydew (`#f1faee`)**: lienzo general fresco y limpio, bandas de encabezado en las tablas y fondo de avisos informativos.
-  - **Punch Red (`#e63946`)**: alertas de «Stock bajo», movimientos de `Salida`, errores de validación y avisos de rechazo de stock desde Supabase (con variante oscurecida `#B81D2A` en textos pequeños para garantizar contraste WCAG AA $\ge 4.5:1$).
+  - **Punch Red (`#e63946`)**: alertas de «Stock bajo», movimientos de `Salida`, errores de validación y avisos de rechazo por falta de stock (con variante oscurecida `#B81D2A` en textos pequeños para garantizar contraste WCAG AA $\ge 4.5:1$).
 - **Tipografía (Google Fonts):**
   - **Encabezados y marca:** `Bricolage Grotesque` (600, 700).
   - **Cuerpo, formularios y controles:** `Plus Jakarta Sans` (400, 500, 600).
