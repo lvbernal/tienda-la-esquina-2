@@ -24,7 +24,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import {PALETA} from '../theme';
+import {useAppColors} from '../theme';
 import {
   type Categoria,
   OPCIONES_ORDEN,
@@ -83,6 +83,8 @@ export function InventarioView({
   onAbrirNuevoProducto,
   onRecargarInventario,
 }: InventarioViewProps) {
+  const colors = useAppColors();
+
   const alertaStock = !cargando && totalStockBajo > 0;
 
   return (
@@ -110,7 +112,7 @@ export function InventarioView({
             sx={{
               mt: 0.75,
               maxWidth: '60ch',
-              color: PALETA.inkMuted,
+              color: colors.textMuted,
               fontSize: {xs: '0.9rem', sm: '1rem'},
             }}
           >
@@ -125,12 +127,12 @@ export function InventarioView({
           startIcon={<AddIcon />}
           onClick={onAbrirNuevoProducto}
           sx={{
-            bgcolor: PALETA.frostedBlue,
-            color: PALETA.oxfordNavy,
+            bgcolor: colors.accent,
+            color: colors.onAccent,
             fontWeight: 700,
-            border: `1.5px solid ${PALETA.oxfordNavy}`,
+            border: `1.5px solid ${colors.primary}`,
             '&:hover': {
-              bgcolor: PALETA.frostedBlueHover,
+              bgcolor: colors.accentHover,
             },
           }}
         >
@@ -144,13 +146,13 @@ export function InventarioView({
           variant="outlined"
           sx={{
             mb: 3,
-            bgcolor: PALETA.punchRedTint,
-            borderColor: PALETA.punchRed,
-            color: PALETA.ink,
-            '& .MuiAlert-icon': {color: PALETA.punchRed},
+            bgcolor: colors.errorSurface,
+            borderColor: colors.error,
+            color: colors.text,
+            '& .MuiAlert-icon': {color: colors.error},
           }}
         >
-          <AlertTitle sx={{fontWeight: 700, color: PALETA.punchRedAccessible}}>
+          <AlertTitle sx={{fontWeight: 700, color: colors.errorStrong}}>
             No se pudo cargar el inventario.
           </AlertTitle>
           <Typography
@@ -159,12 +161,12 @@ export function InventarioView({
               fontFamily: 'var(--font-mono)',
               fontSize: '0.75rem',
               wordBreak: 'break-word',
-              color: PALETA.punchRedAccessible,
+              color: colors.errorStrong,
             }}
           >
             {errorInventario}
           </Typography>
-          <Typography sx={{mt: 1, fontSize: '0.875rem', color: PALETA.ink}}>
+          <Typography sx={{mt: 1, fontSize: '0.875rem', color: colors.text}}>
             Vuelve a intentar cargar los datos.
           </Typography>
           <Box sx={{mt: 2}}>
@@ -191,12 +193,12 @@ export function InventarioView({
         <Paper
           sx={{
             p: {xs: 2.25, sm: 2.75},
-            border: `1px solid ${PALETA.border}`,
-            borderTop: `4px solid ${PALETA.oxfordNavy}`,
-            bgcolor: PALETA.paper,
+            border: `1px solid ${colors.border}`,
+            borderTop: `4px solid ${colors.primary}`,
+            bgcolor: colors.surface,
           }}
         >
-          <Typography sx={{fontSize: '0.875rem', fontWeight: 600, color: PALETA.inkMuted}}>
+          <Typography sx={{fontSize: '0.875rem', fontWeight: 600, color: colors.textMuted}}>
             Productos
           </Typography>
           {cargando ? (
@@ -209,7 +211,7 @@ export function InventarioView({
                 fontFamily: 'var(--font-mono)',
                 fontSize: {xs: '1.75rem', sm: '2rem'},
                 fontWeight: 500,
-                color: PALETA.ink,
+                color: colors.text,
                 lineHeight: 1.15,
               }}
             >
@@ -222,12 +224,12 @@ export function InventarioView({
           sx={{
             overflow: 'hidden',
             border: soloStockBajo
-              ? `2px solid ${PALETA.punchRed}`
-              : `1px solid ${alertaStock ? PALETA.punchRedBorder : PALETA.border}`,
+              ? `2px solid ${colors.error}`
+              : `1px solid ${alertaStock ? colors.errorBorder : colors.border}`,
             borderTop: soloStockBajo
-              ? `4px solid ${PALETA.punchRed}`
-              : `4px solid ${alertaStock ? PALETA.punchRed : PALETA.cerulean}`,
-            bgcolor: soloStockBajo || alertaStock ? PALETA.punchRedTint : PALETA.paper,
+              ? `4px solid ${colors.error}`
+              : `4px solid ${alertaStock ? colors.error : colors.info}`,
+            bgcolor: soloStockBajo || alertaStock ? colors.errorSurface : colors.surface,
           }}
         >
           <ButtonBase
@@ -245,7 +247,7 @@ export function InventarioView({
               transition: 'background-color 150ms cubic-bezier(0.16, 1, 0.3, 1)',
               '&:hover': {
                 bgcolor:
-                  soloStockBajo || alertaStock ? '#FDE3E5' : PALETA.honeydewSoft,
+                  soloStockBajo || alertaStock ? colors.errorSurfaceHover : colors.surfaceMuted,
               },
             }}
           >
@@ -262,7 +264,7 @@ export function InventarioView({
                   fontSize: '0.875rem',
                   fontWeight: 600,
                   color:
-                    soloStockBajo || alertaStock ? PALETA.punchRedAccessible : PALETA.inkMuted,
+                    soloStockBajo || alertaStock ? colors.errorStrong : colors.textMuted,
                 }}
               >
                 Con stock bajo
@@ -271,7 +273,7 @@ export function InventarioView({
                 sx={{
                   fontSize: '0.75rem',
                   fontWeight: 700,
-                  color: soloStockBajo ? PALETA.punchRedAccessible : PALETA.inkMuted,
+                  color: soloStockBajo ? colors.errorStrong : colors.textMuted,
                 }}
               >
                 {soloStockBajo ? 'Filtro activo' : 'Tocar para filtrar'}
@@ -289,7 +291,7 @@ export function InventarioView({
                     fontSize: {xs: '1.75rem', sm: '2rem'},
                     fontWeight: 500,
                     lineHeight: 1.15,
-                    color: totalStockBajo > 0 ? PALETA.punchRedAccessible : PALETA.ink,
+                    color: totalStockBajo > 0 ? colors.errorStrong : colors.text,
                   }}
                 >
                   {totalStockBajo}
@@ -299,7 +301,7 @@ export function InventarioView({
                     fontSize: '0.875rem',
                     fontWeight: 700,
                     color:
-                      totalStockBajo > 0 ? PALETA.punchRedAccessible : PALETA.ceruleanDark,
+                      totalStockBajo > 0 ? colors.errorStrong : colors.infoStrong,
                   }}
                 >
                   {totalStockBajo > 0 ? 'Stock bajo' : 'Al día'}
@@ -312,12 +314,12 @@ export function InventarioView({
         <Paper
           sx={{
             p: {xs: 2.25, sm: 2.75},
-            border: `1px solid ${PALETA.border}`,
-            borderTop: `4px solid ${PALETA.cerulean}`,
-            bgcolor: PALETA.paper,
+            border: `1px solid ${colors.border}`,
+            borderTop: `4px solid ${colors.info}`,
+            bgcolor: colors.surface,
           }}
         >
-          <Typography sx={{fontSize: '0.875rem', fontWeight: 600, color: PALETA.inkMuted}}>
+          <Typography sx={{fontSize: '0.875rem', fontWeight: 600, color: colors.textMuted}}>
             Movimientos registrados
           </Typography>
           {cargando ? (
@@ -330,7 +332,7 @@ export function InventarioView({
                 fontFamily: 'var(--font-mono)',
                 fontSize: {xs: '1.75rem', sm: '2rem'},
                 fontWeight: 500,
-                color: PALETA.ink,
+                color: colors.text,
                 lineHeight: 1.15,
               }}
             >
@@ -355,8 +357,8 @@ export function InventarioView({
             sx={{
               mb: 2.5,
               p: 2,
-              border: `1px solid ${PALETA.border}`,
-              bgcolor: PALETA.paper,
+              border: `1px solid ${colors.border}`,
+              bgcolor: colors.surface,
             }}
           >
         <Stack
@@ -378,7 +380,7 @@ export function InventarioView({
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon sx={{fontSize: 20, color: PALETA.cerulean}} aria-hidden="true" />
+                    <SearchIcon sx={{fontSize: 20, color: colors.info}} aria-hidden="true" />
                   </InputAdornment>
                 ),
               },
@@ -433,10 +435,10 @@ export function InventarioView({
               sx={{
                 whiteSpace: 'nowrap',
                 flexShrink: 0,
-                borderColor: PALETA.cerulean,
+                borderColor: colors.info,
                 '&:hover': {
-                  bgcolor: PALETA.honeydewSoft,
-                  borderColor: PALETA.oxfordNavy,
+                  bgcolor: colors.surfaceMuted,
+                  borderColor: colors.primary,
                 },
               }}
             >
@@ -449,8 +451,8 @@ export function InventarioView({
       <Paper
         sx={{
           overflow: 'hidden',
-          border: `1px solid ${PALETA.border}`,
-          bgcolor: PALETA.paper,
+          border: `1px solid ${colors.border}`,
+          bgcolor: colors.surface,
         }}
       >
         <Box
@@ -462,8 +464,8 @@ export function InventarioView({
             gap: 2,
             px: {xs: 2.5, sm: 3},
             py: 1.75,
-            bgcolor: PALETA.honeydewSoft,
-            borderBottom: `2px solid ${PALETA.oxfordNavy}`,
+            bgcolor: colors.surfaceMuted,
+            borderBottom: `2px solid ${colors.primary}`,
           }}
         >
           <Typography variant="h2" sx={{fontSize: '1.05rem'}}>
@@ -476,7 +478,7 @@ export function InventarioView({
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.78rem',
                 fontWeight: 500,
-                color: PALETA.inkMuted,
+                color: colors.textMuted,
               }}
             >
               Mostrando {productosFiltrados.length} de {totalProductos}
@@ -496,7 +498,7 @@ export function InventarioView({
                   gap: 2,
                   px: {xs: 2.5, sm: 3},
                   py: 1.75,
-                  borderBottom: `1px solid ${PALETA.divider}`,
+                  borderBottom: `1px solid ${colors.divider}`,
                 }}
               >
                 <Skeleton variant="rounded" width="42%" height={20} />
@@ -506,7 +508,7 @@ export function InventarioView({
           </Box>
         ) : productos.length === 0 ? (
           <Box sx={{px: {xs: 2.5, sm: 3}, py: 6, textAlign: 'center'}}>
-            <Typography sx={{mx: 'auto', maxWidth: 440, fontSize: '0.925rem', color: PALETA.inkMuted}}>
+            <Typography sx={{mx: 'auto', maxWidth: 440, fontSize: '0.925rem', color: colors.textMuted}}>
               Todavía no hay productos registrados en la tienda. Crea el primero para empezar a
               llevar las cuentas.
             </Typography>
@@ -518,11 +520,11 @@ export function InventarioView({
                 startIcon={<AddIcon />}
                 onClick={onAbrirNuevoProducto}
                 sx={{
-                  bgcolor: PALETA.frostedBlue,
-                  color: PALETA.oxfordNavy,
+                  bgcolor: colors.accent,
+                  color: colors.onAccent,
                   fontWeight: 700,
-                  border: `1.5px solid ${PALETA.oxfordNavy}`,
-                  '&:hover': {bgcolor: PALETA.frostedBlueHover},
+                  border: `1.5px solid ${colors.primary}`,
+                  '&:hover': {bgcolor: colors.accentHover},
                 }}
               >
                 Nuevo producto
@@ -531,7 +533,7 @@ export function InventarioView({
           </Box>
         ) : productosFiltrados.length === 0 ? (
           <Box sx={{px: {xs: 2.5, sm: 3}, py: 6, textAlign: 'center'}}>
-            <Typography sx={{mx: 'auto', maxWidth: 440, fontSize: '0.925rem', color: PALETA.inkMuted}}>
+            <Typography sx={{mx: 'auto', maxWidth: 440, fontSize: '0.925rem', color: colors.textMuted}}>
               Ningún producto coincide con los filtros actuales.
             </Typography>
             {hayFiltrosActivos && (
@@ -552,29 +554,29 @@ export function InventarioView({
             <TableContainer sx={{display: {xs: 'none', md: 'block'}}}>
               <Table aria-label="Tabla de inventario">
                 <TableHead>
-                  <TableRow sx={{bgcolor: PALETA.honeydewSoft}}>
+                  <TableRow sx={{bgcolor: colors.surfaceMuted}}>
                     <TableCell
                       sortDirection={ordenTabla === 'nombre-asc' ? 'asc' : false}
-                      sx={{px: 3, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}
+                      sx={{px: 3, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}
                     >
                       <TableSortLabel
                         active={ordenTabla === 'nombre-asc'}
                         direction="asc"
                         onClick={() => onOrdenTablaChange('nombre-asc')}
                         sx={{
-                          '&.Mui-active': {color: PALETA.oxfordNavy},
-                          '&.Mui-active .MuiTableSortLabel-icon': {color: PALETA.cerulean},
+                          '&.Mui-active': {color: colors.primary},
+                          '&.Mui-active .MuiTableSortLabel-icon': {color: colors.info},
                         }}
                       >
                         Producto
                       </TableSortLabel>
                     </TableCell>
-                    <TableCell sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}>
+                    <TableCell sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}>
                       Categoría
                     </TableCell>
                     <TableCell
                       align="right"
-                      sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}
+                      sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}
                     >
                       Precio
                     </TableCell>
@@ -587,15 +589,15 @@ export function InventarioView({
                             ? 'desc'
                             : false
                       }
-                      sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}
+                      sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}
                     >
                       <TableSortLabel
                         active={ordenTabla === 'stock-asc' || ordenTabla === 'stock-desc'}
                         direction={ordenTabla === 'stock-desc' ? 'desc' : 'asc'}
                         onClick={onAlternarOrdenStock}
                         sx={{
-                          '&.Mui-active': {color: PALETA.oxfordNavy},
-                          '&.Mui-active .MuiTableSortLabel-icon': {color: PALETA.cerulean},
+                          '&.Mui-active': {color: colors.primary},
+                          '&.Mui-active .MuiTableSortLabel-icon': {color: colors.info},
                         }}
                       >
                         Stock
@@ -603,7 +605,7 @@ export function InventarioView({
                     </TableCell>
                     <TableCell
                       align="right"
-                      sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}
+                      sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}
                     >
                       Mínimo
                     </TableCell>
@@ -616,7 +618,7 @@ export function InventarioView({
                             ? 'desc'
                             : false
                       }
-                      sx={{px: 3, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}
+                      sx={{px: 3, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}
                     >
                       <TableSortLabel
                         active={
@@ -626,8 +628,8 @@ export function InventarioView({
                         direction={ordenTabla === 'estado-ok-primero' ? 'desc' : 'asc'}
                         onClick={onAlternarOrdenEstado}
                         sx={{
-                          '&.Mui-active': {color: PALETA.oxfordNavy},
-                          '&.Mui-active .MuiTableSortLabel-icon': {color: PALETA.cerulean},
+                          '&.Mui-active': {color: colors.primary},
+                          '&.Mui-active .MuiTableSortLabel-icon': {color: colors.info},
                         }}
                       >
                         Estado
@@ -641,14 +643,14 @@ export function InventarioView({
                       key={producto.id}
                       sx={{
                         transition: 'background-color 150ms cubic-bezier(0.16, 1, 0.3, 1)',
-                        '&:hover': {bgcolor: PALETA.honeydewSoft},
+                        '&:hover': {bgcolor: colors.surfaceMuted},
                         '&:last-child td': {borderBottom: 0},
                       }}
                     >
-                      <TableCell sx={{px: 3, py: 1.75, fontWeight: 600, color: PALETA.ink}}>
+                      <TableCell sx={{px: 3, py: 1.75, fontWeight: 600, color: colors.text}}>
                         {producto.nombre}
                       </TableCell>
-                      <TableCell sx={{px: 2, py: 1.75, color: PALETA.inkMuted}}>
+                      <TableCell sx={{px: 2, py: 1.75, color: colors.textMuted}}>
                         {producto.categoria}
                       </TableCell>
                       <TableCell
@@ -659,7 +661,7 @@ export function InventarioView({
                           py: 1.75,
                           fontFamily: 'var(--font-mono)',
                           fontWeight: 500,
-                          color: PALETA.ink,
+                          color: colors.text,
                         }}
                       >
                         {formatearPrecio(producto.precio)}
@@ -672,7 +674,7 @@ export function InventarioView({
                           py: 1.75,
                           fontFamily: 'var(--font-mono)',
                           fontWeight: 600,
-                          color: producto.stock_bajo ? PALETA.punchRedAccessible : PALETA.ink,
+                          color: producto.stock_bajo ? colors.errorStrong : colors.text,
                         }}
                       >
                         {producto.stock_actual}
@@ -684,7 +686,7 @@ export function InventarioView({
                           px: 2,
                           py: 1.75,
                           fontFamily: 'var(--font-mono)',
-                          color: PALETA.inkMuted,
+                          color: colors.textMuted,
                         }}
                       >
                         {producto.stock_minimo}
@@ -696,8 +698,8 @@ export function InventarioView({
                             fontSize: '0.875rem',
                             fontWeight: producto.stock_bajo ? 700 : 600,
                             color: producto.stock_bajo
-                              ? PALETA.punchRedAccessible
-                              : PALETA.ceruleanDark,
+                              ? colors.errorStrong
+                              : colors.infoStrong,
                           }}
                         >
                           {producto.stock_bajo ? 'Stock bajo' : 'OK'}
@@ -727,7 +729,7 @@ export function InventarioView({
                     py: 2,
                     borderBottom:
                       indice < productosFiltrados.length - 1
-                        ? `1px solid ${PALETA.divider}`
+                        ? `1px solid ${colors.divider}`
                         : 'none',
                   }}
                 >
@@ -740,10 +742,10 @@ export function InventarioView({
                     }}
                   >
                     <Box sx={{minWidth: 0}}>
-                      <Typography sx={{fontWeight: 600, color: PALETA.ink}}>
+                      <Typography sx={{fontWeight: 600, color: colors.text}}>
                         {producto.nombre}
                       </Typography>
-                      <Typography sx={{mt: 0.25, fontSize: '0.85rem', color: PALETA.inkMuted}}>
+                      <Typography sx={{mt: 0.25, fontSize: '0.85rem', color: colors.textMuted}}>
                         {producto.categoria}
                       </Typography>
                     </Box>
@@ -754,8 +756,8 @@ export function InventarioView({
                         fontSize: '0.85rem',
                         fontWeight: producto.stock_bajo ? 700 : 600,
                         color: producto.stock_bajo
-                          ? PALETA.punchRedAccessible
-                          : PALETA.ceruleanDark,
+                          ? colors.errorStrong
+                          : colors.infoStrong,
                       }}
                     >
                       {producto.stock_bajo ? 'Stock bajo' : 'OK'}
@@ -766,7 +768,7 @@ export function InventarioView({
                     sx={{
                       mt: 1.5,
                       pt: 1.25,
-                      borderTop: `1px solid ${PALETA.divider}`,
+                      borderTop: `1px solid ${colors.divider}`,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -781,12 +783,12 @@ export function InventarioView({
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.9rem',
                         fontWeight: 600,
-                        color: PALETA.ink,
+                        color: colors.text,
                       }}
                     >
                       {formatearPrecio(producto.precio)}
                     </Typography>
-                    <Box sx={{display: 'flex', alignItems: 'center', gap: 2, color: PALETA.inkMuted}}>
+                    <Box sx={{display: 'flex', alignItems: 'center', gap: 2, color: colors.textMuted}}>
                       <Typography component="span" sx={{fontSize: '0.85rem'}}>
                         Stock:{' '}
                         <Box
@@ -795,7 +797,7 @@ export function InventarioView({
                           sx={{
                             fontFamily: 'var(--font-mono)',
                             fontWeight: 600,
-                            color: producto.stock_bajo ? PALETA.punchRedAccessible : PALETA.ink,
+                            color: producto.stock_bajo ? colors.errorStrong : colors.text,
                           }}
                         >
                           {producto.stock_actual}

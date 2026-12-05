@@ -25,7 +25,7 @@ import {
   ToggleButtonGroup,
   Typography,
 } from '@mui/material';
-import {PALETA} from '../theme';
+import {useAppColors} from '../theme';
 import {
   type Movimiento,
   type ProductoVista,
@@ -84,6 +84,8 @@ export function MovimientosView({
   onSubmit,
   onRecargarMovimientos,
 }: MovimientosViewProps) {
+  const colors = useAppColors();
+
   return (
     <Box component="section" aria-labelledby="titulo-movimientos">
       <Box sx={{pb: 3}}>
@@ -99,7 +101,7 @@ export function MovimientosView({
           sx={{
             mt: 0.75,
             maxWidth: '60ch',
-            color: PALETA.inkMuted,
+            color: colors.textMuted,
             fontSize: {xs: '0.9rem', sm: '1rem'},
           }}
         >
@@ -118,9 +120,9 @@ export function MovimientosView({
         <Box>
           <Paper
             sx={{
-              border: `1px solid ${PALETA.border}`,
-              borderTop: `4px solid ${PALETA.oxfordNavy}`,
-              bgcolor: PALETA.paper,
+              border: `1px solid ${colors.border}`,
+              borderTop: `4px solid ${colors.primary}`,
+              bgcolor: colors.surface,
             }}
           >
             <Box component="form" onSubmit={onSubmit} noValidate sx={{p: {xs: 2.5, sm: 3}}}>
@@ -141,7 +143,7 @@ export function MovimientosView({
                         return (
                           <Typography
                             component="span"
-                            sx={{color: PALETA.inkMuted, fontSize: '0.95rem'}}
+                            sx={{color: colors.textMuted, fontSize: '0.95rem'}}
                           >
                             Selecciona un producto
                           </Typography>
@@ -171,11 +173,11 @@ export function MovimientosView({
                       mb: 0.75,
                       fontSize: '0.82rem',
                       fontWeight: 600,
-                      color: erroresMovimiento.tipo ? PALETA.punchRedAccessible : PALETA.ink,
+                      color: erroresMovimiento.tipo ? colors.errorStrong : colors.text,
                     }}
                   >
                     Tipo{' '}
-                    <Box component="span" sx={{color: PALETA.punchRed}}>
+                    <Box component="span" sx={{color: colors.error}}>
                       *
                     </Box>
                   </Typography>
@@ -197,9 +199,9 @@ export function MovimientosView({
                         fontWeight: 700,
                         fontSize: '0.9rem',
                         gap: 1,
-                        borderColor: erroresMovimiento.tipo ? PALETA.punchRed : PALETA.border,
-                        color: PALETA.inkMuted,
-                        bgcolor: PALETA.paper,
+                        borderColor: erroresMovimiento.tipo ? colors.error : colors.border,
+                        color: colors.textMuted,
+                        bgcolor: colors.surface,
                       },
                     }}
                   >
@@ -207,10 +209,10 @@ export function MovimientosView({
                       value="entrada"
                       sx={{
                         '&.Mui-selected': {
-                          bgcolor: PALETA.oxfordNavy,
-                          color: '#FFFFFF',
-                          borderColor: PALETA.oxfordNavy,
-                          '&:hover': {bgcolor: PALETA.oxfordNavyDark},
+                          bgcolor: colors.primary,
+                          color: colors.onPrimary,
+                          borderColor: colors.primary,
+                          '&:hover': {bgcolor: colors.primaryHover},
                         },
                       }}
                     >
@@ -222,10 +224,10 @@ export function MovimientosView({
                       value="salida"
                       sx={{
                         '&.Mui-selected': {
-                          bgcolor: PALETA.punchRedAccessible,
-                          color: '#FFFFFF',
-                          borderColor: PALETA.punchRedAccessible,
-                          '&:hover': {bgcolor: PALETA.punchRedDark},
+                          bgcolor: colors.errorStrong,
+                          color: colors.onError,
+                          borderColor: colors.errorStrong,
+                          '&:hover': {bgcolor: colors.errorHover},
                         },
                       }}
                     >
@@ -282,17 +284,17 @@ export function MovimientosView({
                       borderRadius: 1,
                       border: `1px solid ${
                         stockResultantePrevio !== null && stockResultantePrevio < 0
-                          ? PALETA.punchRed
-                          : PALETA.border
+                          ? colors.error
+                          : colors.border
                       }`,
                       bgcolor:
                         stockResultantePrevio !== null && stockResultantePrevio < 0
-                          ? PALETA.punchRedTint
-                          : PALETA.honeydewSoft,
+                          ? colors.errorSurface
+                          : colors.surfaceMuted,
                       color:
                         stockResultantePrevio !== null && stockResultantePrevio < 0
-                          ? PALETA.punchRedAccessible
-                          : PALETA.ink,
+                          ? colors.errorStrong
+                          : colors.text,
                     }}
                   >
                     <Box
@@ -336,7 +338,7 @@ export function MovimientosView({
                           mt: 0.75,
                           fontSize: '0.78rem',
                           fontWeight: 600,
-                          color: PALETA.punchRedAccessible,
+                          color: colors.errorStrong,
                         }}
                       >
                         Esta salida supera el stock disponible.
@@ -351,7 +353,7 @@ export function MovimientosView({
                             mt: 0.75,
                             fontSize: '0.78rem',
                             fontWeight: 600,
-                            color: PALETA.punchRedAccessible,
+                            color: colors.errorStrong,
                           }}
                         >
                           Con este movimiento quedará en Stock bajo (mínimo:{' '}
@@ -366,7 +368,7 @@ export function MovimientosView({
                     display: 'flex',
                     justifyContent: 'flex-end',
                     pt: 2,
-                    borderTop: `1px solid ${PALETA.divider}`,
+                    borderTop: `1px solid ${colors.divider}`,
                   }}
                 >
                   <Button
@@ -388,13 +390,13 @@ export function MovimientosView({
               variant="outlined"
               sx={{
                 mt: 2,
-                bgcolor: PALETA.punchRedTint,
-                borderColor: PALETA.punchRed,
-                color: PALETA.ink,
-                '& .MuiAlert-icon': {color: PALETA.punchRed},
+                bgcolor: colors.errorSurface,
+                borderColor: colors.error,
+                color: colors.text,
+                '& .MuiAlert-icon': {color: colors.error},
               }}
             >
-              <AlertTitle sx={{fontWeight: 700, color: PALETA.punchRedAccessible}}>
+              <AlertTitle sx={{fontWeight: 700, color: colors.errorStrong}}>
                 {errorRegistrarMovimiento}
               </AlertTitle>
               Ajusta la cantidad o registra primero una entrada de mercancía.
@@ -405,8 +407,8 @@ export function MovimientosView({
         <Paper
           sx={{
             overflow: 'hidden',
-            border: `1px solid ${PALETA.border}`,
-            bgcolor: PALETA.paper,
+            border: `1px solid ${colors.border}`,
+            bgcolor: colors.surface,
           }}
         >
           <Box
@@ -417,8 +419,8 @@ export function MovimientosView({
               gap: 2,
               px: {xs: 2.5, sm: 3},
               py: 1.75,
-              bgcolor: PALETA.honeydewSoft,
-              borderBottom: `2px solid ${PALETA.oxfordNavy}`,
+              bgcolor: colors.surfaceMuted,
+              borderBottom: `2px solid ${colors.primary}`,
             }}
           >
             <Typography variant="h2" sx={{fontSize: '1.05rem'}}>
@@ -431,7 +433,7 @@ export function MovimientosView({
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.78rem',
                   fontWeight: 500,
-                  color: PALETA.inkMuted,
+                  color: colors.textMuted,
                 }}
               >
                 {movimientos.length} {movimientos.length === 1 ? 'movimiento' : 'movimientos'}
@@ -445,13 +447,13 @@ export function MovimientosView({
                 severity="error"
                 variant="outlined"
                 sx={{
-                  bgcolor: PALETA.punchRedTint,
-                  borderColor: PALETA.punchRed,
-                  color: PALETA.ink,
-                  '& .MuiAlert-icon': {color: PALETA.punchRed},
+                  bgcolor: colors.errorSurface,
+                  borderColor: colors.error,
+                  color: colors.text,
+                  '& .MuiAlert-icon': {color: colors.error},
                 }}
               >
-                <AlertTitle sx={{fontWeight: 700, color: PALETA.punchRedAccessible}}>
+                <AlertTitle sx={{fontWeight: 700, color: colors.errorStrong}}>
                   No se pudo cargar el historial de movimientos.
                 </AlertTitle>
                 <Typography
@@ -460,12 +462,12 @@ export function MovimientosView({
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.75rem',
                     wordBreak: 'break-word',
-                    color: PALETA.punchRedAccessible,
+                    color: colors.errorStrong,
                   }}
                 >
                   {errorCargarMovimientos}
                 </Typography>
-                <Typography sx={{mt: 1, fontSize: '0.875rem', color: PALETA.ink}}>
+                <Typography sx={{mt: 1, fontSize: '0.875rem', color: colors.text}}>
                   Revisa tu conexión a internet y vuelve a cargar el historial.
                 </Typography>
                 <Box sx={{mt: 2}}>
@@ -492,7 +494,7 @@ export function MovimientosView({
                     gap: 2,
                     px: {xs: 2.5, sm: 3},
                     py: 1.75,
-                    borderBottom: `1px solid ${PALETA.divider}`,
+                    borderBottom: `1px solid ${colors.divider}`,
                   }}
                 >
                   <Skeleton variant="rounded" width="44%" height={20} />
@@ -502,7 +504,7 @@ export function MovimientosView({
             </Box>
           ) : movimientos.length === 0 ? (
             <Box sx={{px: {xs: 2.5, sm: 3}, py: 6, textAlign: 'center'}}>
-              <Typography sx={{mx: 'auto', maxWidth: 440, fontSize: '0.925rem', color: PALETA.inkMuted}}>
+              <Typography sx={{mx: 'auto', maxWidth: 440, fontSize: '0.925rem', color: colors.textMuted}}>
                 Todavía no hay movimientos registrados. Registra la primera entrada o salida en el
                 formulario.
               </Typography>
@@ -512,23 +514,23 @@ export function MovimientosView({
               <TableContainer sx={{display: {xs: 'none', md: 'block'}}}>
                 <Table aria-label="Historial de movimientos">
                   <TableHead>
-                    <TableRow sx={{bgcolor: PALETA.honeydewSoft}}>
-                      <TableCell sx={{px: 2.5, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}>
+                    <TableRow sx={{bgcolor: colors.surfaceMuted}}>
+                      <TableCell sx={{px: 2.5, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}>
                         Fecha
                       </TableCell>
-                      <TableCell sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}>
+                      <TableCell sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}>
                         Producto
                       </TableCell>
-                      <TableCell sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}>
+                      <TableCell sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}>
                         Tipo
                       </TableCell>
                       <TableCell
                         align="right"
-                        sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}
+                        sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}
                       >
                         Cant.
                       </TableCell>
-                      <TableCell sx={{px: 2.5, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: PALETA.inkMuted}}>
+                      <TableCell sx={{px: 2.5, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}>
                         Nota
                       </TableCell>
                     </TableRow>
@@ -542,7 +544,7 @@ export function MovimientosView({
                           key={mov.id}
                           sx={{
                             transition: 'background-color 150ms cubic-bezier(0.16, 1, 0.3, 1)',
-                            '&:hover': {bgcolor: PALETA.honeydewSoft},
+                            '&:hover': {bgcolor: colors.surfaceMuted},
                             '&:last-child td': {borderBottom: 0},
                           }}
                         >
@@ -553,13 +555,13 @@ export function MovimientosView({
                               py: 1.5,
                               fontFamily: 'var(--font-mono)',
                               fontSize: '0.78rem',
-                              color: PALETA.inkMuted,
+                              color: colors.textMuted,
                               whiteSpace: 'nowrap',
                             }}
                           >
                             {formatearFechaMovimiento(mov.creado_en)}
                           </TableCell>
-                          <TableCell sx={{px: 2, py: 1.5, fontWeight: 600, color: PALETA.ink}}>
+                          <TableCell sx={{px: 2, py: 1.5, fontWeight: 600, color: colors.text}}>
                             {nombreProducto}
                           </TableCell>
                           <TableCell sx={{px: 2, py: 1.5, whiteSpace: 'nowrap'}}>
@@ -570,8 +572,8 @@ export function MovimientosView({
                                 fontWeight: 700,
                                 color:
                                   mov.tipo === 'entrada'
-                                    ? PALETA.ceruleanDark
-                                    : PALETA.punchRedAccessible,
+                                    ? colors.infoStrong
+                                    : colors.errorStrong,
                               }}
                             >
                               {mov.tipo === 'entrada' ? 'Entrada' : 'Salida'}
@@ -585,12 +587,12 @@ export function MovimientosView({
                               py: 1.5,
                               fontFamily: 'var(--font-mono)',
                               fontWeight: 600,
-                              color: PALETA.ink,
+                              color: colors.text,
                             }}
                           >
                             {mov.cantidad}
                           </TableCell>
-                          <TableCell sx={{px: 2.5, py: 1.5, color: PALETA.inkMuted}}>
+                          <TableCell sx={{px: 2.5, py: 1.5, color: colors.textMuted}}>
                             {mov.nota && mov.nota.trim() !== '' ? mov.nota : '—'}
                           </TableCell>
                         </TableRow>
@@ -621,7 +623,7 @@ export function MovimientosView({
                         py: 2,
                         borderBottom:
                           indice < movimientos.length - 1
-                            ? `1px solid ${PALETA.divider}`
+                            ? `1px solid ${colors.divider}`
                             : 'none',
                       }}
                     >
@@ -634,7 +636,7 @@ export function MovimientosView({
                         }}
                       >
                         <Box sx={{minWidth: 0}}>
-                          <Typography sx={{fontWeight: 600, color: PALETA.ink}}>
+                          <Typography sx={{fontWeight: 600, color: colors.text}}>
                             {nombreProducto}
                           </Typography>
                           <Typography
@@ -643,7 +645,7 @@ export function MovimientosView({
                               mt: 0.25,
                               fontFamily: 'var(--font-mono)',
                               fontSize: '0.78rem',
-                              color: PALETA.inkMuted,
+                              color: colors.textMuted,
                             }}
                           >
                             {formatearFechaMovimiento(mov.creado_en)}
@@ -657,8 +659,8 @@ export function MovimientosView({
                               fontWeight: 700,
                               color:
                                 mov.tipo === 'entrada'
-                                  ? PALETA.ceruleanDark
-                                  : PALETA.punchRedAccessible,
+                                  ? colors.infoStrong
+                                  : colors.errorStrong,
                             }}
                           >
                             {mov.tipo === 'entrada' ? 'Entrada' : 'Salida'}
@@ -669,7 +671,7 @@ export function MovimientosView({
                               fontFamily: 'var(--font-mono)',
                               fontSize: '0.9rem',
                               fontWeight: 600,
-                              color: PALETA.ink,
+                              color: colors.text,
                             }}
                           >
                             {mov.cantidad}
@@ -681,9 +683,9 @@ export function MovimientosView({
                           sx={{
                             mt: 1.25,
                             pt: 1,
-                            borderTop: `1px solid ${PALETA.divider}`,
+                            borderTop: `1px solid ${colors.divider}`,
                             fontSize: '0.875rem',
-                            color: PALETA.inkMuted,
+                            color: colors.textMuted,
                           }}
                         >
                           {mov.nota}
