@@ -4,7 +4,7 @@ Aplicación web para controlar el inventario y los movimientos de mercancía de 
 
 ## Ventanas de la aplicación
 
-1. **Inventario**: muestra el total de productos, cuántos tienen stock bajo y el total de movimientos registrados. Incluye buscador por nombre, filtro por categoría y la tabla completa de productos con precio en pesos colombianos, stock actual, stock mínimo y estado (`Stock bajo` u `OK`).
+1. **Inventario**: muestra el total de productos, cuántos tienen stock bajo y el total de movimientos registrados. Incluye buscador por nombre, filtro por categoría y los productos con precio en pesos colombianos, stock actual, stock mínimo, faltantes para el mínimo y estado (`Stock bajo` u `OK`), tanto en escritorio como en móvil. Los faltantes se calculan como `max(stock_minimo - stock_actual, 0)` y se actualizan después de registrar movimientos. Al alcanzar exactamente el mínimo, los faltantes son `0` y el estado sigue siendo `Stock bajo`.
 2. **Nuevo producto**: formulario para crear un producto con nombre, categoría, precio de venta y stock mínimo. Todo producto nuevo inicia con stock `0`, ya que el inventario solo cambia mediante movimientos.
 3. **Movimientos**: formulario para registrar una **Entrada** o una **Salida** indicando producto, cantidad entera mayor que cero y una nota opcional, acompañado del historial ordenado del movimiento más reciente al más antiguo. Si una salida supera el stock disponible, la base de datos la rechaza y se muestra el aviso debajo del formulario.
 

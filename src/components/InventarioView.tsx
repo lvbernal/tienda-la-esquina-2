@@ -611,6 +611,12 @@ export function InventarioView({
                     </TableCell>
                     <TableCell
                       align="right"
+                      sx={{px: 2, py: 1.5, fontSize: '0.78rem', fontWeight: 700, color: colors.textMuted}}
+                    >
+                      Faltantes para el mínimo
+                    </TableCell>
+                    <TableCell
+                      align="right"
                       sortDirection={
                         ordenTabla === 'estado-bajo-primero'
                           ? 'asc'
@@ -691,6 +697,18 @@ export function InventarioView({
                       >
                         {producto.stock_minimo}
                       </TableCell>
+                      <TableCell
+                        align="right"
+                        className="tabular-nums"
+                        sx={{
+                          px: 2,
+                          py: 1.75,
+                          fontFamily: 'var(--font-mono)',
+                          color: colors.text,
+                        }}
+                      >
+                        {Math.max(producto.stock_minimo - producto.stock_actual, 0)}
+                      </TableCell>
                       <TableCell align="right" sx={{px: 3, py: 1.75, whiteSpace: 'nowrap'}}>
                         <Typography
                           component="span"
@@ -770,6 +788,7 @@ export function InventarioView({
                       pt: 1.25,
                       borderTop: `1px solid ${colors.divider}`,
                       display: 'flex',
+                      flexWrap: 'wrap',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       gap: 2,
@@ -815,6 +834,16 @@ export function InventarioView({
                       </Typography>
                     </Box>
                   </Box>
+                  <Typography sx={{mt: 1.25, fontSize: '0.85rem', color: colors.textMuted}}>
+                    Faltantes para el mínimo:{' '}
+                    <Box
+                      component="strong"
+                      className="tabular-nums"
+                      sx={{fontFamily: 'var(--font-mono)', fontWeight: 600, color: colors.text}}
+                    >
+                      {Math.max(producto.stock_minimo - producto.stock_actual, 0)}
+                    </Box>
+                  </Typography>
                 </Box>
               ))}
             </Box>
