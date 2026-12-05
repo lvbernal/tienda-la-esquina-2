@@ -18,7 +18,7 @@ import {
   TextField,
   Typography,
 } from '@mui/material';
-import {PALETA} from '../theme';
+import {useAppColors} from '../theme';
 import {type Categoria} from '../types';
 
 export interface ErroresNuevoProducto {
@@ -61,11 +61,13 @@ export function NuevoProductoView({
   onCancelar,
   onSubmit,
 }: NuevoProductoViewProps) {
+  const colors = useAppColors();
+
   return (
     <Box component="section" aria-labelledby="titulo-nuevo-producto">
       <Breadcrumbs
         aria-label="Ruta de navegación"
-        separator={<NavigateNextIcon fontSize="small" sx={{color: PALETA.inkMuted}} />}
+        separator={<NavigateNextIcon fontSize="small" sx={{color: colors.textMuted}} />}
         sx={{mb: 1}}
       >
         <Link
@@ -79,13 +81,13 @@ export function NuevoProductoView({
             alignItems: 'center',
             fontSize: '0.875rem',
             fontWeight: 500,
-            color: PALETA.inkMuted,
-            '&:hover': {color: PALETA.oxfordNavy},
+            color: colors.textMuted,
+            '&:hover': {color: colors.primary},
           }}
         >
           Inventario
         </Link>
-        <Typography sx={{fontSize: '0.875rem', fontWeight: 600, color: PALETA.ink}}>
+        <Typography sx={{fontSize: '0.875rem', fontWeight: 600, color: colors.text}}>
           Nuevo producto
         </Typography>
       </Breadcrumbs>
@@ -103,9 +105,9 @@ export function NuevoProductoView({
       <Paper
         sx={{
           maxWidth: 600,
-          border: `1px solid ${PALETA.border}`,
-          borderTop: `4px solid ${PALETA.oxfordNavy}`,
-          bgcolor: PALETA.paper,
+          border: `1px solid ${colors.border}`,
+          borderTop: `4px solid ${colors.primary}`,
+          bgcolor: colors.surface,
         }}
       >
         <Box component="form" onSubmit={onSubmit} noValidate sx={{p: {xs: 2.5, sm: 3.5}}}>
@@ -137,7 +139,7 @@ export function NuevoProductoView({
                 renderValue={(selected) => {
                   if (!selected) {
                     return (
-                      <Typography component="span" sx={{color: PALETA.inkMuted, fontSize: '0.95rem'}}>
+                      <Typography component="span" sx={{color: colors.textMuted, fontSize: '0.95rem'}}>
                         Selecciona una categoría
                       </Typography>
                     );
@@ -187,7 +189,7 @@ export function NuevoProductoView({
                       <InputAdornment position="start">
                         <Typography
                           component="span"
-                          sx={{fontFamily: 'var(--font-mono)', color: PALETA.inkMuted}}
+                          sx={{fontFamily: 'var(--font-mono)', color: colors.textMuted}}
                         >
                           $
                         </Typography>
@@ -226,10 +228,10 @@ export function NuevoProductoView({
               severity="info"
               variant="outlined"
               sx={{
-                bgcolor: PALETA.honeydewSoft,
-                borderColor: PALETA.cerulean,
-                color: PALETA.ink,
-                '& .MuiAlert-icon': {color: PALETA.cerulean},
+                bgcolor: colors.surfaceMuted,
+                borderColor: colors.info,
+                color: colors.text,
+                '& .MuiAlert-icon': {color: colors.info},
               }}
             >
               El producto empieza con stock 0. El stock solo cambia cuando registras una entrada o
@@ -241,13 +243,13 @@ export function NuevoProductoView({
                 severity="error"
                 variant="outlined"
                 sx={{
-                  bgcolor: PALETA.punchRedTint,
-                  borderColor: PALETA.punchRed,
-                  color: PALETA.ink,
-                  '& .MuiAlert-icon': {color: PALETA.punchRed},
+                  bgcolor: colors.errorSurface,
+                  borderColor: colors.error,
+                  color: colors.text,
+                  '& .MuiAlert-icon': {color: colors.error},
                 }}
               >
-                <AlertTitle sx={{fontWeight: 700, color: PALETA.punchRedAccessible}}>
+                <AlertTitle sx={{fontWeight: 700, color: colors.errorStrong}}>
                   {errorGuardarProducto}
                 </AlertTitle>
                 Revisa los datos del producto o tu conexión e intenta guardar de nuevo.
@@ -261,7 +263,7 @@ export function NuevoProductoView({
                 justifyContent: 'flex-end',
                 gap: 1.5,
                 pt: 2.5,
-                borderTop: `1px solid ${PALETA.divider}`,
+                borderTop: `1px solid ${colors.divider}`,
               }}
             >
               <Button

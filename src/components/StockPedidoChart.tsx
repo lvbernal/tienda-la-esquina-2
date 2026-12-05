@@ -3,7 +3,7 @@ import {Box, Paper, Skeleton, Typography} from '@mui/material';
 import {useTheme} from '@mui/material/styles';
 import {BarChart} from '@mui/x-charts/BarChart';
 import {ChartsReferenceLine} from '@mui/x-charts/ChartsReferenceLine';
-import {PALETA} from '../theme';
+import {useAppColors} from '../theme';
 import {type ProductoVista} from '../types';
 
 interface StockPedidoChartProps {
@@ -28,6 +28,7 @@ function acortarNombre(nombre: string, max = 18): string {
 
 export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
   const theme = useTheme();
+  const colors = useAppColors();
 
   const datosOrdenados = useMemo<DatoBarra[]>(() => {
     return productos
@@ -91,19 +92,19 @@ export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
     <Paper
       sx={{
         overflow: 'hidden',
-        border: `1px solid ${PALETA.border}`,
-        bgcolor: PALETA.paper,
+        border: `1px solid ${colors.border}`,
+        bgcolor: colors.surface,
       }}
     >
       <Box
         sx={{
           px: {xs: 2.5, sm: 3},
           py: 1.75,
-          bgcolor: PALETA.honeydewSoft,
+          bgcolor: colors.surfaceMuted,
           borderBottom: `2px solid ${
             !cargando && cantidadPorPedir > 0
               ? theme.palette.error.main
-              : PALETA.oxfordNavy
+              : colors.primary
           }`,
         }}
       >
@@ -114,12 +115,12 @@ export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
             color:
               !cargando && cantidadPorPedir > 0
                 ? theme.palette.error.main
-                : PALETA.ink,
+                : colors.text,
           }}
         >
           {cargando ? 'Qué productos hay que pedir' : tituloConclusion}
         </Typography>
-        <Typography sx={{mt: 0.25, fontSize: '0.78rem', color: PALETA.inkMuted}}>
+        <Typography sx={{mt: 0.25, fontSize: '0.78rem', color: colors.textMuted}}>
           Stock actual como porcentaje del mínimo (ordenado de menor a mayor)
         </Typography>
       </Box>
@@ -142,7 +143,7 @@ export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
         </Box>
       ) : datosOrdenados.length === 0 ? (
         <Box sx={{px: {xs: 2.5, sm: 3}, py: 6, textAlign: 'center'}}>
-          <Typography sx={{fontSize: '0.9rem', color: PALETA.inkMuted}}>
+          <Typography sx={{fontSize: '0.9rem', color: colors.textMuted}}>
             Cuando registres productos verás aquí cuáles están por debajo de su mínimo.
           </Typography>
         </Box>
@@ -157,7 +158,7 @@ export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
               px: 1,
               pb: 0.5,
               fontSize: '0.75rem',
-              color: PALETA.inkMuted,
+              color: colors.textMuted,
             }}
           >
             <Box sx={{display: 'inline-flex', alignItems: 'center', gap: 0.75}}>
@@ -226,7 +227,7 @@ export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
                 },
                 tickLabelStyle: {
                   fontSize: 12,
-                  fill: PALETA.ink,
+                  fill: colors.text,
                   fontFamily: '"Plus Jakarta Sans", sans-serif',
                 },
               },
@@ -244,7 +245,7 @@ export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
                 },
                 tickLabelStyle: {
                   fontSize: 11,
-                  fill: PALETA.inkMuted,
+                  fill: colors.textMuted,
                   fontFamily: '"IBM Plex Mono", monospace',
                 },
               },
@@ -254,7 +255,7 @@ export function StockPedidoChart({productos, cargando}: StockPedidoChartProps) {
                 style: {
                   fontSize: 11,
                   fontWeight: 600,
-                  fill: PALETA.ink,
+                  fill: colors.text,
                   fontFamily: '"IBM Plex Mono", monospace',
                 },
               },

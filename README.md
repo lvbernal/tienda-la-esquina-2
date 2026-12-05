@@ -8,6 +8,8 @@ Aplicación web para controlar el inventario y los movimientos de mercancía de 
 2. **Nuevo producto**: formulario para crear un producto con nombre, categoría, precio de venta y stock mínimo. Todo producto nuevo inicia con stock `0`, ya que el inventario solo cambia mediante movimientos.
 3. **Movimientos**: formulario para registrar una **Entrada** o una **Salida** indicando producto, cantidad entera mayor que cero y una nota opcional, acompañado del historial ordenado del movimiento más reciente al más antiguo. Si una salida supera el stock disponible, la base de datos la rechaza y se muestra el aviso debajo del formulario.
 
+El botón de luna o sol en la parte superior derecha permite alternar entre tema claro y oscuro. El tema se aplica a todas las ventanas y se conserva al navegar entre ellas. Puedes activarlo con el teclado; cambiar de tema conserva los filtros y los formularios en curso.
+
 ## Cómo ejecutar el proyecto
 
 Requisitos: Node.js 22.12 o superior y Docker con Compose v2.

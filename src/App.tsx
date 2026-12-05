@@ -1,20 +1,25 @@
 import {type FormEvent, useCallback, useEffect, useMemo, useState} from 'react';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
+import LightModeIcon from '@mui/icons-material/LightMode';
 import {
   AppBar,
   Box,
   Container,
   CssBaseline,
+  IconButton,
   Link,
   Tab,
   Tabs,
   ThemeProvider,
   Toolbar,
+  Tooltip,
 } from '@mui/material';
+import {type PaletteMode} from '@mui/material/styles';
 import {InventarioView} from './components/InventarioView';
 import {type ErroresMovimiento, MovimientosView} from './components/MovimientosView';
 import {type ErroresNuevoProducto, NuevoProductoView} from './components/NuevoProductoView';
 import {api} from './api';
-import {PALETA, theme} from './theme';
+import {createAppTheme, getAppColors} from './theme';
 import {
   type Categoria,
   type Movimiento,
@@ -25,6 +30,11 @@ import {
 } from './types';
 
 export default function App() {
+  const [mode, setMode] = useState<PaletteMode>('light');
+  const theme = useMemo(() => createAppTheme(mode), [mode]);
+  const colors = getAppColors(mode);
+  const themeAction = mode === 'light' ? 'Activar tema oscuro' : 'Activar tema claro';
+
   const [vista, setVista] = useState<Vista>('inventario');
   const [productos, setProductos] = useState<ProductoVista[]>([]);
   const [categorias, setCategorias] = useState<Categoria[]>([]);
@@ -307,12 +317,14 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Box sx={{minHeight: '100vh', bgcolor: PALETA.honeydew, color: PALETA.ink}}>
+      <Box sx={{minHeight: '100vh', bgcolor: colors.background, color: colors.text}}>
         <AppBar
           position="sticky"
           sx={{
-            bgcolor: PALETA.oxfordNavy,
-            borderBottom: `3px solid ${PALETA.cerulean}`,
+            bgcolor: colors.header,
+            color: colors.onHeader,
+            borderBottom: `3px solid ${colors.headerBorder}`,
+            '--app-focus-color': colors.accent,
           }}
         >
           <Container
@@ -324,10 +336,10 @@ export default function App() {
               disableGutters
               sx={{
                 minHeight: {xs: 56, sm: 64},
-                display: 'flex',
+                display: 'grid',
+                gridTemplateColumns: {xs: '1fr auto', sm: 'auto 1fr auto'},
                 alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: {xs: 2, sm: 4},
+                columnGap: {xs: 2, sm: 3},
               }}
             >
               <Link
@@ -342,7 +354,7 @@ export default function App() {
                   fontSize: {xs: '1.05rem', sm: '1.3rem'},
                   fontWeight: 700,
                   letterSpacing: '-0.02em',
-                  color: '#FFFFFF',
+                  color: colors.onHeader,
                   whiteSpace: 'nowrap',
                   flexShrink: 0,
                   py: 1,
@@ -359,26 +371,30 @@ export default function App() {
                   indicator: {
                     sx: {
                       height: 4,
-                      bgcolor: PALETA.frostedBlue,
+                      bgcolor: colors.accent,
                     },
                   },
                 }}
                 sx={{
+                  gridRow: {xs: 2, sm: 1},
+                  gridColumn: {xs: '1 / -1', sm: 2},
+                  justifySelf: {xs: 'start', sm: 'end'},
+                  maxWidth: '100%',
                   minHeight: {xs: 56, sm: 64},
                   '& .MuiTab-root': {
                     minHeight: {xs: 56, sm: 64},
                     minWidth: 'auto',
                     px: {xs: 1.5, sm: 2.5},
-                    color: '#D7E8EA',
+                    color: colors.navText,
                     fontSize: '0.9rem',
                     fontWeight: 600,
                     whiteSpace: 'nowrap',
                     '&.Mui-selected': {
-                      color: PALETA.frostedBlue,
+                      color: colors.accent,
                       fontWeight: 700,
                     },
                     '&:hover': {
-                      color: '#FFFFFF',
+                      color: colors.onHeader,
                     },
                   },
                 }}
@@ -386,6 +402,26 @@ export default function App() {
                 <Tab label="Inventario" value="inventario" />
                 <Tab label="Movimientos" value="movimientos" />
               </Tabs>
+
+              <Tooltip title={themeAction}>
+                <IconButton
+                  aria-label={themeAction}
+                  onClick={() => setMode((previous) => previous === 'light' ? 'dark' : 'light')}
+                  sx={{
+                    gridRow: 1,
+                    gridColumn: {xs: 2, sm: 3},
+                    justifySelf: 'end',
+                    my: 0.75,
+                    width: 44,
+                    height: 44,
+                    color: colors.onHeader,
+                    border: `1px solid ${colors.navText}`,
+                    '&:hover': {bgcolor: colors.headerBorder},
+                  }}
+                >
+                  {mode === 'light' ? <DarkModeIcon /> : <LightModeIcon />}
+                </IconButton>
+              </Tooltip>
             </Toolbar>
           </Container>
         </AppBar>
